@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azzbrat - Sticker Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1e1e1e);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      padding: 20px;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff;
+    }
+    .container {
+      background: #111;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.4);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 15px;
+      font-size: 1rem;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #0ff;
+      color: #111;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #09f;
+      color: #fff;
+    }
+    .result {
+      margin-top: 20px;
+    }
+    .result img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.6);
+    }
+    .download {
+      display: block;
+      margin-top: 10px;
+      color: #0ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>⚡ Azzbrat ⚡</header>
+  <div class="container">
+    <h2>Sticker Generator</h2>
+    <input type="text" id="textInput" placeholder="Tulis teks stiker kamu...">
+    <button onclick="generateSticker()">Generate</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    async function generateSticker() {
+      const text = document.getElementById("textInput").value.trim();
+      const resultDiv = document.getElementById("result");
+      if (!text) {
+        resultDiv.innerHTML = "<p>⚠️ Tulis dulu teks stiker!</p>";
+        return;
+      }
+
+      resultDiv.innerHTML = "<p>⏳ Membuat stiker...</p>";
+
+      try {
+        const apiUrl = `https://aqul-brat.hf.space/?text=${encodeURIComponent(text)}`;
+        const res = await fetch(apiUrl);
+
+        if (!res.ok) throw new Error("Gagal fetch API");
+
+        const blob = await res.blob();
+        const imgUrl = URL.createObjectURL(blob);
+
+        resultDiv.innerHTML = `
+          <img src="${imgUrl}" alt="sticker">
+          <a href="${imgUrl}" download="azzbrat-sticker.png" class="download">📥 Download Sticker</a>
+        `;
+      } catch (e) {
+        resultDiv.innerHTML = "<p>🚨 Error: " + e.message + "</p>";
+      }
+    }
+  </script>
+</body>
+</html>
